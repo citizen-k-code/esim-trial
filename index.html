@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eSIM activeren — Telenet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="device" aria-live="polite">
+
+    <!-- ===================== STEP 1: CONFIG SIDESHEET ===================== -->
+    <section class="step" data-step="config" aria-label="Simkaart kiezen">
+      <header class="sheet-header">
+        <button class="icon-btn" data-action="back" aria-label="Terug">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" data-action="close" aria-label="Sluiten">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="sheet-body">
+        <h1 class="display-xl">Mobiel abonnement 1 instellen</h1>
+        <p class="subtitle">(Unlimited data – <strong>+32 456 78 95</strong>)</p>
+
+        <h2 class="field-label">Welk type simkaart wil je?</h2>
+
+        <div class="option-list" role="radiogroup" aria-label="Type simkaart">
+          <label class="option-card">
+            <input type="radio" name="simType" value="esim" checked />
+            <span class="option-text">
+              <span class="option-title">eSIM</span>
+              <span class="option-desc">Je kan je eSIM meteen gebruiken.</span>
+            </span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </label>
+
+          <label class="option-card">
+            <input type="radio" name="simType" value="plastic" />
+            <span class="option-text">
+              <span class="option-title">Plastic simkaart</span>
+              <span class="option-desc">Je krijgt je nieuwe simkaart gratis opgestuurd met de post.</span>
+            </span>
+            <span class="radio-dot" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <footer class="sticky-footer">
+        <button class="btn btn--primary" data-action="confirm-config">Bevestigen</button>
+      </footer>
+    </section>
+
+    <!-- ===================== STEP 2: DEVICE / EID CHECK ===================== -->
+    <section class="step" data-step="device-check" aria-label="Toestel controleren" hidden>
+      <header class="sheet-header">
+        <button class="icon-btn" data-action="back-to-config" aria-label="Terug">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" data-action="close" aria-label="Sluiten">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="sheet-body">
+        <h1 class="display-lg">Check of je toestel eSIM ondersteunt</h1>
+
+        <h2 class="field-label">Heb je het toestel bij de hand?</h2>
+        <div class="segmented" role="radiogroup" aria-label="Toestel bij de hand">
+          <button class="segmented__tab is-active" role="radio" aria-checked="true">Ja, ik heb hem</button>
+          <button class="segmented__tab" role="radio" aria-checked="false">Nee, momenteel niet</button>
+        </div>
+
+        <h2 class="field-label">Kijk of je een EID code hebt</h2>
+        <ul class="bullets">
+          <li><strong>Bel kostenloos</strong> naar <a href="#" class="inline-link">*#06#</a><br /><span class="muted">Er verschijnen een aantal (bar)codes op je scherm.</span></li>
+          <li><strong>Staat EID ertussen</strong>, dan ondersteunt je toestel eSIM.</li>
+        </ul>
+
+        <h2 class="field-label">Zie je een EID code staan?</h2>
+        <div class="pill-choice" role="radiogroup" aria-label="EID code zichtbaar">
+          <label class="pill-card">
+            <span>Ja</span>
+            <input type="radio" name="eid" value="ja" />
+            <span class="radio-dot radio-dot--sm" aria-hidden="true"></span>
+          </label>
+          <label class="pill-card">
+            <span>Nee</span>
+            <input type="radio" name="eid" value="nee" />
+            <span class="radio-dot radio-dot--sm" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="example-card">
+          <span class="example-label">Voorbeeld:</span>
+          <div class="example-eid">
+            <span class="muted">EID</span>
+            <strong>8904903202000888 4800241038119242</strong>
+          </div>
+          <div class="barcode" aria-label="Voorbeeld barcode"></div>
+        </div>
+      </div>
+
+      <footer class="sticky-footer">
+        <button class="btn btn--primary" data-action="confirm-device">Bevestigen</button>
+      </footer>
+    </section>
+
+    <!-- ===================== STEP 3: ORDER OVERVIEW ===================== -->
+    <section class="step step--screen" data-step="overview" aria-label="Bestelling controleren" hidden>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="statusbar__icons" aria-hidden="true">
+          <svg viewBox="0 0 18 12" width="18" height="12"><path d="M1 8a8 8 0 0116 0" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.4" fill="currentColor"/></svg>
+          <svg viewBox="0 0 26 12" width="26" height="12"><rect x="1" y="2" width="22" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="4" width="16" height="4" rx="1" fill="currentColor"/><rect x="24" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+        </span>
+      </div>
+
+      <header class="app-header">
+        <span class="logo" aria-label="Telenet">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="#ffc421"/><circle cx="11.5" cy="13" r="1.6" fill="#000"/><circle cx="20.5" cy="13" r="1.6" fill="#000"/><path d="M11 19c1.6 2 8.4 2 10 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <button class="icon-btn" aria-label="Winkelmandje">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 8h12l-1 11a2 2 0 01-2 2H9a2 2 0 01-2-2L6 8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 8a3 3 0 016 0" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        </button>
+      </header>
+
+      <div class="screen-body">
+        <h1 class="display-xl">Controleer je bestelling</h1>
+        <p class="subtitle">Zijn alle details juist?</p>
+
+        <div class="section-head">
+          <h2 class="display-lg">Je bestelling</h2>
+          <span class="muted small">Prijzen inclusief btw</span>
+        </div>
+
+        <div class="order-card">
+          <div class="order-card__icon">
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="order-card__main">
+            <div class="order-row">
+              <strong>Mobiel Unlimited</strong>
+              <strong>€21,00</strong>
+            </div>
+            <div class="order-row">
+              <span class="discount">Combivoordeel met internet</span>
+              <span class="discount">- € 20,00</span>
+            </div>
+            <div class="order-sub">↳ +32 475 12 89 12</div>
+          </div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-card__icon">
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="order-card__main">
+            <div class="order-row">
+              <strong>Mobiel Basic</strong>
+              <strong>€10,00</strong>
+            </div>
+            <div class="order-row">
+              <span class="discount">Combivoordeel met internet</span>
+              <span class="discount">- € 11,00</span>
+            </div>
+            <div class="order-sub">↳ Nieuw nummer</div>
+          </div>
+        </div>
+
+        <div class="total-card">
+          <div class="section-head">
+            <h2 class="display-lg">Totale bestelling</h2>
+            <span class="muted small">Prijzen inclusief btw</span>
+          </div>
+          <div class="total-row">
+            <span class="total-row__label">↻ Maandelijkse kosten</span>
+            <strong>€31,00<span class="per">/maand</span></strong>
+          </div>
+          <div class="total-row">
+            <span class="total-row__label">€ Eénmalige kost</span>
+            <strong>€0,00</strong>
+          </div>
+          <button class="btn btn--primary btn--icon" data-action="place-order">
+            Bevestig je bestelling
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#ffc421"/><path d="M10 8l4 4-4 4" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <p class="hint">Je bestelt alleen je aangepaste diensten</p>
+        <div class="notice notice--grey">
+          Heb je momenteel nog extra diensten, zoals streamingpakketten of wifi-versterkers? Die blijf je behouden aan de prijs die je er vandaag voor betaalt.
+        </div>
+
+        <div class="notice notice--info">
+          <span class="notice__icon" aria-hidden="true">i</span>
+          <div>
+            <strong>Belangrijke informatie over je bestelling</strong>
+            <ul class="bullets bullets--tight">
+              <li>Door te klikken op bestellen ga je akkoord met de <a href="#" class="inline-link">samenvatting van de overeenkomst</a>.</li>
+              <li>Je kan het herroepingsrecht inroepen.</li>
+              <li>Ik ga akkoord met de <a href="#" class="inline-link">algemene voorwaarden</a>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STEP 4: THANK YOU ===================== -->
+    <section class="step step--screen" data-step="thankyou" aria-label="Bedankt voor je bestelling" hidden>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="statusbar__icons" aria-hidden="true">
+          <svg viewBox="0 0 18 12" width="18" height="12"><path d="M1 8a8 8 0 0116 0" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.4" fill="currentColor"/></svg>
+          <svg viewBox="0 0 26 12" width="26" height="12"><rect x="1" y="2" width="22" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="3" y="4" width="16" height="4" rx="1" fill="currentColor"/><rect x="24" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+        </span>
+      </div>
+
+      <header class="app-header">
+        <span class="logo" aria-label="Telenet">
+          <svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="8" fill="#ffc421"/><circle cx="11.5" cy="13" r="1.6" fill="#000"/><circle cx="20.5" cy="13" r="1.6" fill="#000"/><path d="M11 19c1.6 2 8.4 2 10 0" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <button class="icon-btn" aria-label="Winkelmandje">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 8h12l-1 11a2 2 0 01-2 2H9a2 2 0 01-2-2L6 8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 8a3 3 0 016 0" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        </button>
+      </header>
+
+      <div class="screen-body">
+        <div class="illustration" aria-hidden="true">
+          <svg viewBox="0 0 120 90" width="120" height="90">
+            <rect x="8" y="20" width="104" height="62" rx="6" fill="#fff" stroke="#000" stroke-width="2"/>
+            <path d="M8 26l52 34 52-34" fill="none" stroke="#000" stroke-width="2"/>
+            <path d="M8 82l40-30M112 82l-40-30" fill="none" stroke="#000" stroke-width="2"/>
+            <circle cx="86" cy="26" r="15" fill="#fff" stroke="#1aa251" stroke-width="2"/>
+            <path d="M80 26l4 4 8-8" fill="none" stroke="#1aa251" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h1 class="display-xl">Bedankt voor je bestelling</h1>
+        <p class="lead">We hebben alles goed ontvangen en gaan er meteen mee aan de slag.</p>
+
+        <h2 class="display-lg">Wat gebeurt er nu?</h2>
+
+        <ol class="stepper">
+          <li class="stepper__item">
+            <span class="stepper__marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20a7 7 0 0114 0" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <div class="stepper__card">
+              <strong>Maak een account aan</strong>
+              <p>Je ontvangt van ons zometeen een mailtje om een <strong>persoonlijke login</strong> aan te maken. Dan kan je meteen je producten en afspraken met Telenet eenvoudig beheren.</p>
+            </div>
+          </li>
+          <li class="stepper__item">
+            <span class="stepper__marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16"><rect x="6" y="3" width="12" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <div class="stepper__card">
+              <strong>Je eSIM</strong>
+              <p>Je kan je mobiele abonnementen met eSIM meteen instellen in MyTelenet.</p>
+              <button class="btn btn--primary btn--sm" data-action="setup-esim">eSIM instellen</button>
+            </div>
+          </li>
+          <li class="stepper__item">
+            <span class="stepper__marker" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <div class="stepper__card">
+              <strong>Je simkaarten</strong>
+              <p>Je fysieke simkaart ontvang je tussen de <strong>2 tot 3 werkdagen</strong> in je brievenbus. Als je ze ontvangt, kan je ze meteen activeren.</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="lead">Goed gekozen! Welkom bij Telenet.</p>
+        <a href="#" class="back-home" data-action="restart">Naar de homepage</a>
+
+        <div class="promo-card">
+          <span class="promo-card__eyebrow">MyTelenet app</span>
+          <strong class="promo-card__title">Download the Telenet app now</strong>
+          <p>With the MyTelenet app, you have complete control over your products, no matter where you are. It's quick, convenient and 100% mobile!</p>
+          <div class="store-badges">
+            <span class="store-badge">▶ Google Play</span>
+            <span class="store-badge"> App Store</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== eSIM CONFIRM DIALOG ===================== -->
+  <div class="overlay" data-overlay hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+      <button class="icon-btn dialog__close" data-action="dismiss-dialog" aria-label="Sluiten">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="dlg-title" class="dialog__title">Ben je zeker dat eSIM mogelijk is?</h2>
+      <p class="dialog__body">Je gsm moet eSIM ondersteunen. Ben je hier zeker van, ga dan verder. Niet zeker, dan kunnen we je verder helpen.</p>
+      <div class="dialog__actions">
+        <button class="btn btn--primary" data-action="esim-sure">Ja, eSIM is mogelijk</button>
+        <button class="btn btn--secondary" data-action="esim-unsure">Ik ben niet zeker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== eSIM QR DIALOG (mock) ===================== -->
+  <div class="overlay" data-overlay-qr hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+      <button class="icon-btn dialog__close" data-action="dismiss-qr" aria-label="Sluiten">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="qr-title" class="dialog__title">Scan je eSIM QR-code</h2>
+      <p class="dialog__body">Scan deze code met je toestel om je eSIM te installeren.</p>
+      <div class="qr" aria-label="eSIM QR-code"></div>
+      <div class="dialog__actions">
+        <button class="btn btn--primary" data-action="dismiss-qr">Klaar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
